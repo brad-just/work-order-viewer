@@ -41,3 +41,15 @@ def test_import_rejects_missing_columns(app, tmp_path):
     bad.write_text("a,b\n1,2\n")
     with pytest.raises(ValueError, match="missing columns"):
         import_file(bad)
+
+
+def test_sqlite_file_directory_is_created(tmp_path):
+    """Fresh clones have no ./instance folder; create_app must make it."""
+    from app import create_app
+    from app.config import TestConfig
+
+    class FileConfig(TestConfig):
+        SQLALCHEMY_DATABASE_URI = f"sqlite:///{tmp_path / 'missing' / 'dir' / 'wo.sqlite3'}"
+
+    create_app(FileConfig)
+    assert (tmp_path / "missing" / "dir" / "wo.sqlite3").exists()

@@ -12,6 +12,7 @@ def create_app(config=Config) -> Flask:
     app.config.from_object(config)
     app.config["PDF_DIR"] = Path(app.config["PDF_DIR"])
 
+    _ensure_sqlite_dir(app.config["SQLALCHEMY_DATABASE_URI"])
     db.init_app(app)
 
     from . import models  # noqa: F401  (register tables)
@@ -23,6 +24,15 @@ def create_app(config=Config) -> Flask:
 
     _register_cli(app)
     return app
+
+
+def _ensure_sqlite_dir(uri: str) -> None:
+    """Create the parent folder of a file-based SQLite database (e.g. ./instance)."""
+    from sqlalchemy.engine import make_url
+
+    url = make_url(uri)
+    if url.get_backend_name() == "sqlite" and url.database and url.database != ":memory:":
+        Path(url.database).parent.mkdir(parents=True, exist_ok=True)
 
 
 def _register_cli(app: Flask) -> None:
