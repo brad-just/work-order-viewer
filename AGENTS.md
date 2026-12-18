@@ -8,6 +8,8 @@ Flask 3 + Flask-SQLAlchemy app showing work orders per department. Postgres in D
 SQLite locally and in tests. All data is fictional.
 
 ## Commands
+`make help` lists shortcuts (`make check` = lint + tests, `make up`, `make smoke`). Underlying commands:
+
 | Task | Command |
 |---|---|
 | Install | `uv sync` (uses `uv.lock`) |

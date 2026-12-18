@@ -61,6 +61,22 @@ GitHub Actions (`.github/workflows/ci.yml`) runs two jobs on every push and pull
    Compose stack with Postgres, runs `scripts/smoke.sh`, then restarts the web container and
    checks the data is not duplicated.
 
+### Shortcuts (`make`)
+
+Run `make help` for the full list. The common ones:
+
+| Command | What it does |
+|---|---|
+| `make run` | Install, seed if empty, and start the local dev server (no Docker) |
+| `make check` | Lint + tests |
+| `make up` / `make down` | Start / stop the Docker stack |
+| `make smoke` | End-to-end check against the running stack |
+| `make docker-test` | Lint + tests inside a container |
+| `make docker-reset` | Wipe the Postgres volume and start fresh |
+| `make shell-db` | Open `psql` on the Docker database |
+| `make import FILE=... DELIM=';'` | Import a delimited ERP export |
+| `make clean` | Remove local DB, caches, and `.venv` |
+
 ## Configuration
 
 | Variable | Default | Purpose |
