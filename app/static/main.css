@@ -1,0 +1,12 @@
+.form-title { text-align: center; }
+.form-center { padding-top: 15%; padding-bottom: 15%; }
+.table-window { overflow: auto; }
+.table-container { padding-left: 0; padding-right: 0; }
+.bg-cream { background-color: #FBFAF6; }
+.bg-dark-grey { background-color: #333333; color: #F6F6F6; }
+.bg-red { background-color: #B3292A; }
+.text-white { color: #F6F6F6; }
+.row-padding { padding: 1%; }
+.department-tag { min-width: 200px; text-align: center; background-color: #333333; color: #F6F6F6; }
+.sort-link { color: #F6F6F6; text-decoration: none; white-space: nowrap; }
+.sort-link:hover { color: #fff; text-decoration: underline; }
